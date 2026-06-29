@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You found my keys</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=DM+Sans:wght@400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F2ECFB;
+    --card:#FFFFFF;
+    --ink:#241B3D;
+    --ink-soft:#5B5276;
+    --violet:#6C4BD6;
+    --violet-deep:#4A2FA8;
+    --coffee:#8A5A33;
+    --coffee-soft:#B98A5E;
+    --ring:#C9A227;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  html{-webkit-text-size-adjust:100%}
+
+  body{
+    background:
+      radial-gradient(120% 80% at 50% -10%, #EDE2FF 0%, var(--bg) 55%, #ECE6F7 100%);
+    color:var(--ink);
+    font-family:"DM Sans",system-ui,sans-serif;
+    min-height:100svh;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding:0 22px 48px;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+
+  .wrap{
+    width:100%;
+    max-width:430px;
+    padding-top:18px;
+    animation:rise .7s cubic-bezier(.2,.7,.2,1) both;
+  }
+
+  @keyframes rise{
+    from{opacity:0;transform:translateY(14px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+
+  /* ---- language switcher ---- */
+  .lang{
+    display:flex;
+    justify-content:center;
+    gap:6px;
+    background:rgba(255,255,255,.7);
+    border:1px solid #E1D6F5;
+    border-radius:999px;
+    padding:5px;
+    margin:0 auto 14px;
+    width:max-content;
+    max-width:100%;
+    box-shadow:0 8px 22px -14px rgba(74,47,168,.5);
+    backdrop-filter:blur(6px);
+  }
+  .lang button{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:"DM Sans",sans-serif;
+    font-weight:600;
+    font-size:.82rem;
+    letter-spacing:.03em;
+    color:var(--ink-soft);
+    background:transparent;
+    border:0;
+    border-radius:999px;
+    padding:8px 13px;
+    cursor:pointer;
+    transition:background .15s ease, color .15s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .lang .flag{
+    font-size:1.05rem;
+    line-height:1;
+    filter:saturate(1.05);
+  }
+  .lang button:hover{color:var(--violet-deep)}
+  .lang button[aria-pressed="true"]{
+    background:linear-gradient(120deg,#7B57E0,#5E73FF);
+    color:#fff;
+    box-shadow:0 4px 12px -4px rgba(74,47,168,.6);
+  }
+  .lang button:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+
+  /* ---- swinging key (the signature) ---- */
+  .keystage{
+    height:188px;
+    display:flex;
+    justify-content:center;
+    margin-bottom:6px;
+  }
+  .pivot{
+    transform-origin:50% 6px;
+    animation:swing 3.4s ease-in-out infinite;
+  }
+  @keyframes swing{
+    0%,100%{transform:rotate(-12deg)}
+    50%{transform:rotate(12deg)}
+  }
+  .keysvg{display:block;filter:drop-shadow(0 14px 16px rgba(74,47,168,.22))}
+
+  /* ---- headline ---- */
+  .eyebrow{
+    font-family:"Caveat",cursive;
+    font-size:1.55rem;
+    color:var(--violet);
+    text-align:center;
+    transform:rotate(-2deg);
+    margin-bottom:2px;
+  }
+  h1{
+    font-family:"Fraunces",serif;
+    font-weight:600;
+    font-size:2.55rem;
+    line-height:1.02;
+    letter-spacing:-.02em;
+    text-align:center;
+    margin-bottom:16px;
+  }
+  h1 em{font-style:italic;color:var(--violet-deep)}
+
+  .lede{
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:1.06rem;
+    max-width:34ch;
+    margin:0 auto 22px;
+  }
+  .lede b{color:var(--ink);font-weight:600}
+
+  /* ---- coffee IOU voucher ---- */
+  .voucher{
+    position:relative;
+    background:var(--card);
+    border:1.5px dashed var(--coffee-soft);
+    border-radius:16px;
+    padding:16px 18px 17px;
+    margin:0 4px 24px;
+    box-shadow:0 10px 30px -18px rgba(36,27,61,.4);
+  }
+  .voucher::before,.voucher::after{
+    content:"";
+    position:absolute;
+    top:50%;
+    width:18px;height:18px;
+    background:var(--bg);
+    border-radius:50%;
+    transform:translateY(-50%);
+  }
+  .voucher::before{left:-10px}
+  .voucher::after{right:-10px}
+  .v-top{
+    display:flex;align-items:center;gap:9px;
+    font-size:.7rem;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--coffee);
+    margin-bottom:7px;
+  }
+  .v-line{flex:1;height:1px;background:repeating-linear-gradient(90deg,var(--coffee-soft) 0 4px,transparent 4px 8px);opacity:.6}
+  .v-deal{
+    font-family:"Caveat",cursive;
+    font-size:1.7rem;
+    color:var(--ink);
+    line-height:1.1;
+  }
+  .v-deal span{color:var(--coffee);font-weight:700}
+  .v-fine{font-size:.78rem;color:var(--ink-soft);margin-top:4px}
+
+  /* ---- arrows pointing at the CTA ---- */
+  .point{
+    display:flex;
+    justify-content:center;
+    gap:7px;
+    margin:0 0 -2px;
+    height:34px;
+  }
+  .chev{
+    width:15px;height:15px;
+    border-right:4px solid var(--violet);
+    border-bottom:4px solid var(--violet);
+    border-radius:2px;
+    transform:rotate(45deg);
+    animation:nudge 1.2s ease-in-out infinite;
+  }
+  .chev:nth-child(2){animation-delay:.14s;opacity:.75}
+  .chev:nth-child(3){animation-delay:.28s;opacity:.5}
+  @keyframes nudge{
+    0%,100%{transform:rotate(45deg) translate(0,0)}
+    50%{transform:rotate(45deg) translate(5px,5px)}
+  }
+
+  /* ---- CTA ---- */
+  .cta{
+    display:flex;align-items:center;justify-content:center;gap:11px;
+    width:100%;
+    background:linear-gradient(120deg,#8B5BFF 0%,#5E73FF 55%,#3B8DFF 100%);
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+    font-size:1.12rem;
+    padding:17px 20px;
+    border-radius:16px;
+    box-shadow:0 14px 30px -10px rgba(74,47,168,.55);
+    transition:transform .12s ease, box-shadow .12s ease;
+    animation:pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{box-shadow:0 14px 30px -10px rgba(74,47,168,.55), 0 0 0 0 rgba(123,91,255,.45)}
+    50%{box-shadow:0 14px 30px -10px rgba(74,47,168,.55), 0 0 0 10px rgba(123,91,255,0)}
+  }
+  .cta:active{transform:translateY(2px) scale(.99);box-shadow:0 8px 18px -10px rgba(74,47,168,.55)}
+  .cta svg{flex:none}
+
+  .sub{
+    text-align:center;
+    font-size:.86rem;
+    color:var(--ink-soft);
+    margin-top:13px;
+  }
+  .sub b{color:var(--violet-deep);font-weight:600}
+
+  .footer{
+    text-align:center;
+    font-family:"Caveat",cursive;
+    font-size:1.25rem;
+    color:var(--violet);
+    margin-top:30px;
+    transform:rotate(-1deg);
+    opacity:.85;
+  }
+
+  @media (max-width:360px){
+    h1{font-size:2.2rem}
+    .keystage{height:160px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .pivot{animation:none;transform:rotate(-4deg)}
+    .wrap{animation:none}
+    .chev{animation:none}
+    .cta{animation:none}
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+
+    <nav class="lang" aria-label="Language">
+      <button data-lang="vi" aria-label="Tiếng Việt"><span class="flag">🇻🇳</span>VI</button>
+      <button data-lang="en" aria-label="English"><span class="flag">🇬🇧</span>EN</button>
+      <button data-lang="ru" aria-label="Русский"><span class="flag">🇷🇺</span>RU</button>
+      <button data-lang="fr" aria-label="Français"><span class="flag">🇫🇷</span>FR</button>
+    </nav>
+
+    <div class="keystage" aria-hidden="true">
+      <div class="pivot">
+        <!-- a key dangling from a ring -->
+        <svg class="keysvg" width="118" height="180" viewBox="0 0 118 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- string -->
+          <line x1="59" y1="4" x2="59" y2="40" stroke="#B9A8E6" stroke-width="3" stroke-linecap="round"/>
+          <!-- ring -->
+          <circle cx="59" cy="50" r="13" stroke="var(--ring)" stroke-width="5" fill="none"/>
+          <!-- key bow -->
+          <circle cx="59" cy="92" r="26" fill="#7B57E0"/>
+          <circle cx="59" cy="92" r="26" stroke="#5B3FB8" stroke-width="2.5" fill="none"/>
+          <circle cx="59" cy="92" r="9" fill="#F2ECFB"/>
+          <!-- shaft -->
+          <rect x="53" y="116" width="12" height="52" rx="3" fill="#7B57E0"/>
+          <rect x="53" y="116" width="12" height="52" rx="3" stroke="#5B3FB8" stroke-width="2" fill="none"/>
+          <!-- teeth -->
+          <rect x="65" y="146" width="13" height="8" rx="2" fill="#7B57E0"/>
+          <rect x="65" y="158" width="9" height="8" rx="2" fill="#7B57E0"/>
+        </svg>
+      </div>
+    </div>
+
+    <p class="eyebrow" id="t-eyebrow">oh thank god, it's you</p>
+    <h1 id="t-h1">You found <em>my keys.</em></h1>
+
+    <p class="lede" id="t-lede">
+      Right now I'm standing outside my own front door looking
+      <b>extremely stupid</b>, because that little bundle in your hand
+      is the only thing between me and a night on the pavement.
+    </p>
+
+    <div class="voucher" role="group" aria-label="Reward for returning the keys">
+      <div class="v-top"><span id="t-vtop-l">Reward voucher</span><span class="v-line"></span><span id="t-vtop-r">no. 001</span></div>
+      <div class="v-deal" id="t-vdeal">One (1) <span>specialty coffee</span> — the best in town, on me ☕</div>
+      <div class="v-fine" id="t-vfine">Single origin, oat milk, whatever you want. Redeemable on key handover. I'm dead serious.</div>
+    </div>
+
+    <div class="point" aria-hidden="true">
+      <span class="chev"></span><span class="chev"></span><span class="chev"></span>
+    </div>
+
+    <a class="cta" id="t-cta" href="https://m.me/61581471565456?hash=AbZgbpAiepOk5Ik7&source_id=8585216" target="_blank" rel="noopener">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+        <path d="M12 2C6.3 2 2 6.2 2 11.8c0 2.9 1.2 5.5 3.2 7.2v3.5l3-1.6c.9.2 1.8.4 2.8.4 5.7 0 10-4.2 10-9.8S17.7 2 12 2zm1 12.8l-2.5-2.7-4.9 2.7 5.4-5.7 2.6 2.7 4.8-2.7-5.4 5.7z"/>
+      </svg>
+      <span id="t-cta-label">Message me — I'll come get them</span>
+    </a>
+
+    <p class="sub" id="t-sub">Tap above and it opens <b>Messenger</b>. That's it. You're basically a hero now.</p>
+
+    <p class="footer" id="t-footer">no keys = no home = very sad me 🙏</p>
+
+  </main>
+
+  <script>
+    const T = {
+      vi:{
+        eyebrow:"ơn trời, là bạn đây rồi",
+        h1:'Bạn đã tìm thấy <em>chìa khóa của tôi.</em>',
+        lede:'Ngay lúc này tôi đang đứng trước cửa nhà mình với gương mặt <b>ngố hết sức</b>, vì cái chùm chìa trong tay bạn là thứ duy nhất ngăn tôi khỏi một đêm ngủ ngoài đường.',
+        vtopL:"Phiếu thưởng", vtopR:"số 001",
+        vdeal:'Một (1) ly <span>cà phê specialty</span> — ngon nhất thành phố, tôi mời ☕',
+        vfine:"Single origin, sữa yến mạch, gì cũng được. Áp dụng khi trả chìa khóa. Tôi nói thật đấy.",
+        cta:"Nhắn cho tôi — tôi sẽ đến lấy ngay",
+        sub:'Chạm nút trên, nó mở <b>Messenger</b>. Vậy thôi. Giờ bạn gần như là người hùng rồi.',
+        footer:"không chìa = không nhà = tôi rất buồn 🙏"
+      },
+      en:{
+        eyebrow:"oh thank god, it's you",
+        h1:'You found <em>my keys.</em>',
+        lede:"Right now I'm standing outside my own front door looking <b>extremely stupid</b>, because that little bundle in your hand is the only thing between me and a night on the pavement.",
+        vtopL:"Reward voucher", vtopR:"no. 001",
+        vdeal:'One (1) <span>specialty coffee</span> — the best in town, on me ☕',
+        vfine:"Single origin, oat milk, whatever you want. Redeemable on key handover. I'm dead serious.",
+        cta:"Message me — I'll come get them",
+        sub:"Tap above and it opens <b>Messenger</b>. That's it. You're basically a hero now.",
+        footer:"no keys = no home = very sad me 🙏"
+      },
+      ru:{
+        eyebrow:"о, слава богу, это ты",
+        h1:'Ты нашёл <em>мои ключи.</em>',
+        lede:"Прямо сейчас я стою под собственной дверью с <b>максимально глупым</b> лицом, потому что эта связка у тебя в руке — единственное, что отделяет меня от ночёвки на улице.",
+        vtopL:"Купон-награда", vtopR:"№ 001",
+        vdeal:'Один (1) <span>спешелти-кофе</span> — лучший в городе, за мой счёт ☕',
+        vfine:"Single origin, на овсяном, любой — какой захочешь. Действует при возврате ключей. Я серьёзно.",
+        cta:"Напиши мне — я сразу приеду за ними",
+        sub:'Нажми — откроется <b>Messenger</b>. Всё. Ты теперь практически герой.',
+        footer:"нет ключей = нет дома = очень грустный я 🙏"
+      },
+      fr:{
+        eyebrow:"oh merci, c'est toi",
+        h1:'Tu as trouvé <em>mes clés.</em>',
+        lede:"En ce moment même je suis planté devant ma propre porte, l'air <b>parfaitement idiot</b>, parce que ce petit trousseau dans ta main est la seule chose qui m'évite une nuit sur le trottoir.",
+        vtopL:"Bon de récompense", vtopR:"n° 001",
+        vdeal:'Un (1) <span>café de spécialité</span> — le meilleur de la ville, c\'est moi qui régale ☕',
+        vfine:"Single origin, lait d'avoine, ce que tu veux. Valable à la remise des clés. Je suis on ne peut plus sérieux.",
+        cta:"Écris-moi — je viens les chercher",
+        sub:'Touche le bouton, ça ouvre <b>Messenger</b>. C\'est tout. Te voilà presque un héros.',
+        footer:"pas de clés = pas de maison = moi tout triste 🙏"
+      }
+    };
+
+    const docTitle = {vi:"Bạn đã tìm thấy chìa khóa của tôi", en:"You found my keys", ru:"Ты нашёл мои ключи", fr:"Tu as trouvé mes clés"};
+
+    function apply(lang){
+      const t = T[lang]; if(!t) return;
+      document.getElementById("t-eyebrow").innerHTML = t.eyebrow;
+      document.getElementById("t-h1").innerHTML = t.h1;
+      document.getElementById("t-lede").innerHTML = t.lede;
+      document.getElementById("t-vtop-l").innerHTML = t.vtopL;
+      document.getElementById("t-vtop-r").innerHTML = t.vtopR;
+      document.getElementById("t-vdeal").innerHTML = t.vdeal;
+      document.getElementById("t-vfine").innerHTML = t.vfine;
+      document.getElementById("t-cta-label").innerHTML = t.cta;
+      document.getElementById("t-sub").innerHTML = t.sub;
+      document.getElementById("t-footer").innerHTML = t.footer;
+      document.documentElement.lang = lang;
+      document.title = docTitle[lang];
+      document.querySelectorAll(".lang button").forEach(b=>{
+        b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false");
+      });
+    }
+
+    document.querySelectorAll(".lang button").forEach(b=>{
+      b.addEventListener("click", ()=>apply(b.dataset.lang));
+    });
+
+    // auto-pick from the finder's phone language, default English
+    const nav = (navigator.language || "en").slice(0,2).toLowerCase();
+    apply(["vi","en","ru","fr"].includes(nav) ? nav : "en");
+  </script>
+
+</body>
+</html>
